@@ -2,6 +2,12 @@
 #include "config.h"
 #include "can.h"
 
+/*
+ * 多轮参数输入区：
+ *   舵轮数量 SWERVE_COUNT 在 swerve_config.h 中修改；
+ *   下面每个参数数组按轮序填写，长度均为 SWERVE_COUNT。
+ *   各轮初始轮数统一传给 Swerve_ModuleInit() 完成初始化。
+ */
 void Swerve_Config(SwerveModule_t *mods)
 {
     static const float pos_x[SWERVE_COUNT] = {  0.21175f,  0.21175f, -0.21175f, -0.21175f };
@@ -27,11 +33,11 @@ void Swerve_Config(SwerveModule_t *mods)
         return;
     }
 
+    Swerve_ModuleInit(mods, SWERVE_COUNT);
+
     for (uint8_t i = 0; i < SWERVE_COUNT; i++)
     {
         SwerveModule_t *m = &mods[i];
-
-        Swerve_ModuleInit(m);
 
         m->steer.ID       = steer_id[i];
         m->steer.hcan     = steer_bus[i];

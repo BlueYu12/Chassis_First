@@ -75,7 +75,7 @@ void Chassis_ToggleCtrlSrc(void)
 	s_host_stop_pending = 0u;
 	__set_PRIMASK(primask);
 }
-volatile uint8_t g_key_lvl[SWERVE_COUNT] = {0, 0, 0, 0};
+volatile uint8_t g_key_lvl[SWERVE_COUNT] = {0};
 
 static void Chassis_KeyMirror(void)
 {
@@ -160,7 +160,7 @@ void Chassis_Task(void *pvParameters)
 {
     TickType_t t0;
     TickType_t last_wake;
-    int16_t    cur[SWERVE_COUNT];
+    int16_t    cur[((SWERVE_COUNT + 3u) / 4u) * 4u] = {0};
     static uint8_t tx_phase = 0u;
     uint8_t    i;
 
@@ -194,6 +194,11 @@ void Chassis_Task(void *pvParameters)
 
         MotorSend(&hcan1, 0x200, cur);
         MotorSend(&hcan2, 0x200, cur);
+        if (SWERVE_COUNT > 4u)
+        {
+            MotorSend(&hcan1, 0x1FF, &cur[4]);
+            MotorSend(&hcan2, 0x1FF, &cur[4]);
+        }
         if ((xTaskGetTickCount() - t0) > pdMS_TO_TICKS(8000))
         {
             break;
@@ -232,16 +237,25 @@ void Chassis_Task(void *pvParameters)
 
         MotorSend(&hcan1, 0x200, cur);
         MotorSend(&hcan2, 0x200, cur);
+        if (SWERVE_COUNT > 4u)
+        {
+            MotorSend(&hcan1, 0x1FF, &cur[4]);
+            MotorSend(&hcan2, 0x1FF, &cur[4]);
+        }
 
         if (tx_phase == 0u)
         {
-            Chassis_SendDriveCurrent(0u);
-            Chassis_SendDriveCurrent(1u);
+            for (i = 0u; i < (uint8_t)((SWERVE_COUNT + 1u) / 2u); i++)
+            {
+                Chassis_SendDriveCurrent(i);
+            }
         }
         else
         {
-            Chassis_SendDriveCurrent(2u);
-            Chassis_SendDriveCurrent(3u);
+            for (i = (uint8_t)((SWERVE_COUNT + 1u) / 2u); i < SWERVE_COUNT; i++)
+            {
+                Chassis_SendDriveCurrent(i);
+            }
         }
         tx_phase ^= 1u;
 
@@ -253,17 +267,13 @@ uint32_t ID = 0;
 
 static void Can_RxDispatch(CAN_HandleTypeDef *hcan, uint32_t id, uint8_t *data)
 {
-	Motor2006Recv(&swerve[0].steer, hcan, id, data);
-	Motor2006Recv(&swerve[1].steer, hcan, id, data);
-	Motor2006Recv(&swerve[2].steer, hcan, id, data);
-	Motor2006Recv(&swerve[3].steer, hcan, id, data);
+	uint8_t i;
 
-	VESC_ReceiveHandler(&swerve[0].drive, hcan, id, data);
-	VESC_ReceiveHandler(&swerve[1].drive, hcan, id, data);
-	VESC_ReceiveHandler(&swerve[2].drive, hcan, id, data);
-	VESC_ReceiveHandler(&swerve[3].drive, hcan, id, data);
-
-
+	for (i = 0u; i < SWERVE_COUNT; i++)
+	{
+		Motor2006Recv(&swerve[i].steer, hcan, id, data);
+		VESC_ReceiveHandler(&swerve[i].drive, hcan, id, data);
+	}
 }
 
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)

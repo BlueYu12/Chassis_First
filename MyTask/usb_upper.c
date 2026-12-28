@@ -190,6 +190,8 @@ void UsbUpper_UpdateOdomStatus(void)
     uint8_t  all_steer_ok;
     uint8_t  i;
 
+    memset(&st, 0, sizeof(st));
+
     imu_ok = (g_wz_ok != 0u) ? 1u : 0u;
     imu_wz = (imu_ok != 0u) ? g_wz_meas : 0.0f;
     wz_int = (imu_ok != 0u) ? g_wz_meas : g_chas_act_wz_now;
@@ -217,7 +219,10 @@ void UsbUpper_UpdateOdomStatus(void)
         if ((swerve[i].drive.status_cnt != 0u) &&
             ((uint32_t)(now_ms - swerve[i].drive.last_rx_tick) < MOTOR_FEEDBACK_TIMEOUT_MS))
         {
-            flags |= (uint16_t)(1u << i);
+            if (i < 4u)
+            {
+                flags |= (uint16_t)(1u << i);
+            }
         }
         else
         {
@@ -227,25 +232,31 @@ void UsbUpper_UpdateOdomStatus(void)
         if ((swerve[i].steer.ready != 0u) &&
             ((uint32_t)(now_ms - swerve[i].steer.last_rx_tick) < MOTOR_FEEDBACK_TIMEOUT_MS))
         {
-            flags |= (uint16_t)(1u << (4u + i));
+            if (i < 4u)
+            {
+                flags |= (uint16_t)(1u << (4u + i));
+            }
         }
         else
         {
             all_steer_ok = 0u;
         }
 
-        mms = swerve[i].wheel_mps * 1000.0f;
-        if (mms >  32767.0f) { mms =  32767.0f; }
-        if (mms < -32767.0f) { mms = -32767.0f; }
-        st.wheel_mms[i] = (int16_t)((mms >= 0.0f) ? (mms + 0.5f) : (mms - 0.5f));
+        if (i < 4u)
+        {
+            mms = swerve[i].wheel_mps * 1000.0f;
+            if (mms >  32767.0f) { mms =  32767.0f; }
+            if (mms < -32767.0f) { mms = -32767.0f; }
+            st.wheel_mms[i] = (int16_t)((mms >= 0.0f) ? (mms + 0.5f) : (mms - 0.5f));
 
-        cdeg = swerve[i].angle_deg * 100.0f;
-        if (cdeg >  32767.0f) { cdeg =  32767.0f; }
-        if (cdeg < -32767.0f) { cdeg = -32767.0f; }
-        st.wheel_cdeg[i] = (int16_t)((cdeg >= 0.0f) ? (cdeg + 0.5f) : (cdeg - 0.5f));
+            cdeg = swerve[i].angle_deg * 100.0f;
+            if (cdeg >  32767.0f) { cdeg =  32767.0f; }
+            if (cdeg < -32767.0f) { cdeg = -32767.0f; }
+            st.wheel_cdeg[i] = (int16_t)((cdeg >= 0.0f) ? (cdeg + 0.5f) : (cdeg - 0.5f));
+        }
     }
 
-    if ((reset_done_mask & 0x0Fu) == 0x0Fu) { flags |= (uint16_t)(1u << 8); }
+    if ((reset_done_mask & (uint8_t)((1u << SWERVE_COUNT) - 1u)) == (uint8_t)((1u << SWERVE_COUNT) - 1u)) { flags |= (uint16_t)(1u << 8); }
     if (imu_ok != 0u)                       { flags |= (uint16_t)(1u << 9); }
     if (chassis_src_host != 0u)             { flags |= (uint16_t)(1u << 10); }
     if (g_host_estop != 0u)                 { flags |= (uint16_t)(1u << 11); }

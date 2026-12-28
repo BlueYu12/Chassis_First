@@ -1,4 +1,5 @@
 br\swerve.o: ..\MyLib\swerve.c
+br\swerve.o: ..\MyTask\swerve_config.h
 br\swerve.o: ..\MyLib\swerve.h
 br\swerve.o: ..\MyLib\motor.h
 br\swerve.o: ..\MyLib\RMLibHead.h

@@ -79,5 +79,6 @@ br\usb_upper.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 br\usb_upper.o: ..\Remote_control\comm_stm32_hal_middle.h
 br\usb_upper.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 br\usb_upper.o: ..\MyLib\VESC.h
+br\usb_upper.o: ..\MyTask\swerve_config.h
 br\usb_upper.o: ..\MyLib\swerve.h
 br\usb_upper.o: ..\MyTask\yaw_hold.h

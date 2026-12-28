@@ -4,10 +4,11 @@
  * @note    本文件只有算法：不收发 CAN，结果写入实例结构体，由使用处用
  *          MotorSend() / VESC_SetCurrent() / Motor2006Recv() / VESC_ReceiveHandler() 收发。
  */
-#include "swerve.h"
+#include "swerve_config.h"
 #include "config.h"
 #include "FreeRTOS.h"
 #include "task.h"
+#include <string.h>
 
 volatile float g_chas_in_vx;
 volatile float g_chas_in_vy;
@@ -71,58 +72,67 @@ void Swerve_ChassisVel(const SwerveModule_t *mods, float *vx, float *vy, float *
     *wz = (den_wz > 1.0e-6f) ? (num_wz / den_wz) : 0.0f;
 }
 
-void Swerve_ModuleInit(SwerveModule_t *m)
+void Swerve_ModuleInit(SwerveModule_t *mods, uint8_t count)
 {
-    if (m == NULL)
+    uint8_t i;
+
+    if (mods == NULL)
     {
         return;
     }
 
-    m->steer.ID         = 0;
-    m->steer.hcan       = NULL;
-    m->steer.offset     = 0;
-    m->steer.actual_pos = 0;
-    m->steer.ready      = 0;
-    pid2_clear(&m->steer.pos_pid);
-    pid2_clear(&m->steer.vel_pid);
+    for (i = 0u; i < count; i++)
+    {
+        SwerveModule_t *m = &mods[i];
 
-    m->drive.hcan     = NULL;
-    m->drive.motor_id = 0;
-    m->drive.epm      = 0;
-    pid2_clear(&m->drive_pid);
-    m->drive_ff = 0.0f;
-    m->drive_db = 0.0f;
+        memset(m, 0, sizeof(*m));
 
-    m->key_port   = NULL;
-    m->key_pin    = 0;
-    m->reset_flag = 0;
-    m->reset_pend = 0u;
-    m->reset_dbc  = 0u;
-    m->reset_edge_cnt = 0u;
-    m->reset_lvl1_cnt = 0u;
-    m->rst_psi0   = 0.0f;
-    m->rst_th1    = 0.0f;
-    m->rst_th2    = 0.0f;
+        m->steer.ID         = 0;
+        m->steer.hcan       = NULL;
+        m->steer.offset     = 0;
+        m->steer.actual_pos = 0;
+        m->steer.ready      = 0;
+        pid2_clear(&m->steer.pos_pid);
+        pid2_clear(&m->steer.vel_pid);
 
-    m->x  = 0.0f;
-    m->y  = 0.0f;
-    m->steer_gear   = 36.0f * 4.0f;    
-    m->zero_deg     = 0.0f;
-    m->zero_bias_deg = 0.0f;          
-    m->dir_steer    = 1.0f;
-    m->dir_drive    = 1.0f;
-    m->erpm_per_mps = 0.0f;             
-    m->steer_deadband = 3.0f;
-    m->reset_step_deg = 0.03f;          
+        m->drive.hcan     = NULL;
+        m->drive.motor_id = 0;
+        m->drive.epm      = 0;
+        pid2_clear(&m->drive_pid);
+        m->drive_ff = 0.0f;
+        m->drive_db = 0.0f;
 
-    m->angle_deg        = 0.0f;
-    m->target_angle_deg = 0.0f;
-    m->target_erpm      = 0.0f;
-    m->wheel_rpm        = 0.0f;
-    m->wheel_mps        = 0.0f;
-    m->target_rpm       = 0.0f;
-    m->steer_current    = 0.0f;
-    m->drive_current    = 0.0f;
+        m->key_port   = NULL;
+        m->key_pin    = 0;
+        m->reset_flag = 0;
+        m->reset_pend = 0u;
+        m->reset_dbc  = 0u;
+        m->reset_edge_cnt = 0u;
+        m->reset_lvl1_cnt = 0u;
+        m->rst_psi0   = 0.0f;
+        m->rst_th1    = 0.0f;
+        m->rst_th2    = 0.0f;
+
+        m->x  = 0.0f;
+        m->y  = 0.0f;
+        m->steer_gear   = 36.0f * 4.0f;
+        m->zero_deg     = 0.0f;
+        m->zero_bias_deg = 0.0f;
+        m->dir_steer    = 1.0f;
+        m->dir_drive    = 1.0f;
+        m->erpm_per_mps = 0.0f;
+        m->steer_deadband = 3.0f;
+        m->reset_step_deg = 0.03f;
+
+        m->angle_deg        = 0.0f;
+        m->target_angle_deg = 0.0f;
+        m->target_erpm      = 0.0f;
+        m->wheel_rpm        = 0.0f;
+        m->wheel_mps        = 0.0f;
+        m->target_rpm       = 0.0f;
+        m->steer_current    = 0.0f;
+        m->drive_current    = 0.0f;
+    }
 }
 
 float Swerve_SteerLoop(SwerveModule_t *m)

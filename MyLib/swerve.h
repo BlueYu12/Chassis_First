@@ -12,7 +12,7 @@
 #include "can.h"
 #include <math.h>
 
-#define SWERVE_COUNT    4u        
+/* 舵轮数量 SWERVE_COUNT 定义在 swerve_config.h 中，按实际底盘修改 */
 
 #define SWERVE_RESET_RUNNING    0x20u  
 #define SWERVE_RESET_LAST_LVL   0x10u   /*!< 上一次的光电门电平（跳变检测用） */
@@ -74,9 +74,9 @@ typedef struct
 } SwerveModule_t;
 
 /**
- * @brief 模块初始化：参数默认值 + PID 清零（填参前先调用一次）
+ * @brief 舵轮初始化：按 count（初始轮数）逐轮清零并填默认值 + PID 清零（填参前调用一次）
  */
-void Swerve_ModuleInit(SwerveModule_t *m);
+void Swerve_ModuleInit(SwerveModule_t *mods, uint8_t count);
 
 void Swerve_ChassisVel(const SwerveModule_t *mods, float *vx, float *vy, float *wz);
 

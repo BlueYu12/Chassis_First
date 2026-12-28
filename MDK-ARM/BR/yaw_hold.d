@@ -68,4 +68,5 @@ br\yaw_hold.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 br\yaw_hold.o: ..\Remote_control\comm_stm32_hal_middle.h
 br\yaw_hold.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 br\yaw_hold.o: ..\MyLib\VESC.h
+br\yaw_hold.o: ..\MyTask\swerve_config.h
 br\yaw_hold.o: ..\MyLib\swerve.h
