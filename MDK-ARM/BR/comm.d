@@ -1,9 +1,9 @@
 br\comm.o: ..\Remote_control\comm.c
 br\comm.o: ..\Remote_control\comm.h
-br\comm.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-br\comm.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
-br\comm.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
-br\comm.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\comm.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
+br\comm.o: D:\ARM\ARMCC\Bin\..\include\stdbool.h
+br\comm.o: D:\ARM\ARMCC\Bin\..\include\stdio.h
+br\comm.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\comm.o: ..\Remote_control\dataFrame.h
 br\comm.o: ../Core/Inc/usart.h
 br\comm.o: ../Core/Inc/main.h
@@ -21,7 +21,7 @@ br\comm.o: ../Drivers/CMSIS/Include/mpu_armv7.h
 br\comm.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 br\comm.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 br\comm.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-br\comm.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\comm.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\comm.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 br\comm.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 br\comm.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -53,6 +53,6 @@ br\comm.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
 br\comm.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
 br\comm.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 br\comm.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h
-br\comm.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+br\comm.o: D:\ARM\ARMCC\Bin\..\include\string.h
 br\comm.o: ..\Remote_control\My_list.h
 br\comm.o: ..\Remote_control\data_poll.h

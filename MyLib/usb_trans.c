@@ -24,7 +24,7 @@ typedef struct
 } UsbRxSlot_t;
 
 static volatile uint32_t s_generation;
-static uint32_t s_delivery_generation;
+static volatile uint32_t s_delivery_generation;
 static volatile uint8_t s_cdc_active;
 static volatile uint8_t s_rx_armed;
 static volatile uint8_t s_rx_error;
@@ -177,7 +177,7 @@ BaseType_t USB_CDC_Init(Recv_finished_cb_t recv_cb,
     kUserData = user_data;
     /* No heap-allocated queue: the static ring is filled by the ISR even when
      * enumeration precedes task creation or task allocation fails. */
-    if (xTaskCreate(USB_RecvTask, "usb_cdc_recv", 256, NULL, 4,
+    if (xTaskCreate(USB_RecvTask, "usb_cdc_recv", 512, NULL, 4,
                     &kUsbRecvTaskHandle) != pdPASS)
     {
         kUsbRecvTaskHandle = NULL;

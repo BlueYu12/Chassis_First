@@ -3,12 +3,12 @@ br\swerve.o: ..\MyTask\swerve_config.h
 br\swerve.o: ..\MyLib\swerve.h
 br\swerve.o: ..\MyLib\motor.h
 br\swerve.o: ..\MyLib\RMLibHead.h
-br\swerve.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-br\swerve.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+br\swerve.o: D:\ARM\ARMCC\Bin\..\include\string.h
+br\swerve.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
 br\swerve.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\swerve.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 br\swerve.o: ../Drivers/CMSIS/Include/core_cm4.h
-br\swerve.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\swerve.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\swerve.o: ../Drivers/CMSIS/Include/cmsis_version.h
 br\swerve.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 br\swerve.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -20,7 +20,7 @@ br\swerve.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
 br\swerve.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
 br\swerve.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\swerve.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-br\swerve.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\swerve.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\swerve.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 br\swerve.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 br\swerve.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -46,7 +46,7 @@ br\swerve.o: ../Core/Inc/main.h
 br\swerve.o: ..\MyLib\motorEx.h
 br\swerve.o: ..\MyLib\pid_old.h
 br\swerve.o: ..\MyLib\VESC.h
-br\swerve.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
+br\swerve.o: D:\ARM\ARMCC\Bin\..\include\math.h
 br\swerve.o: ..\MyTask\config.h
 br\swerve.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 br\swerve.o: ../Core/Inc/FreeRTOSConfig.h

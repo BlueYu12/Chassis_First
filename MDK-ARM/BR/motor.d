@@ -1,12 +1,12 @@
 br\motor.o: ..\MyLib\motor.c
 br\motor.o: ..\MyLib\motor.h
 br\motor.o: ..\MyLib\RMLibHead.h
-br\motor.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-br\motor.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+br\motor.o: D:\ARM\ARMCC\Bin\..\include\string.h
+br\motor.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
 br\motor.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\motor.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 br\motor.o: ../Drivers/CMSIS/Include/core_cm4.h
-br\motor.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\motor.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\motor.o: ../Drivers/CMSIS/Include/cmsis_version.h
 br\motor.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 br\motor.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -18,7 +18,7 @@ br\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
 br\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
 br\motor.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-br\motor.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\motor.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 br\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 br\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h

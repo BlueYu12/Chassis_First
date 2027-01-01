@@ -2,12 +2,12 @@ br\motorex.o: ..\MyLib\motorEx.c
 br\motorex.o: ..\MyLib\motorEx.h
 br\motorex.o: ..\MyLib\motor.h
 br\motorex.o: ..\MyLib\RMLibHead.h
-br\motorex.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-br\motorex.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+br\motorex.o: D:\ARM\ARMCC\Bin\..\include\string.h
+br\motorex.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
 br\motorex.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\motorex.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 br\motorex.o: ../Drivers/CMSIS/Include/core_cm4.h
-br\motorex.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\motorex.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\motorex.o: ../Drivers/CMSIS/Include/cmsis_version.h
 br\motorex.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 br\motorex.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -19,7 +19,7 @@ br\motorex.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
 br\motorex.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
 br\motorex.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\motorex.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-br\motorex.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\motorex.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\motorex.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 br\motorex.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 br\motorex.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h

@@ -16,17 +16,15 @@ void Swerve_Config(SwerveModule_t *mods)
     static const uint32_t steer_id[SWERVE_COUNT] = { 0x201, 0x202, 0x203, 0x204 };
     static const uint32_t drive_id[SWERVE_COUNT] = { 0x01, 0x02, 0x03, 0x04 };
 
-    /* 总线分配：2006 的 1/2 号 -> CAN2，3/4 号 -> CAN1
-                   VESC 的 1/2 号 -> CAN1，3/4 号 -> CAN2 */
-    static CAN_HandleTypeDef * const steer_bus[SWERVE_COUNT] = { &hcan2, &hcan2, &hcan1, &hcan1 };
-    static CAN_HandleTypeDef * const drive_bus[SWERVE_COUNT] = { &hcan1, &hcan2, &hcan1, & hcan2 };
+    static CAN_HandleTypeDef * const steer_bus[SWERVE_COUNT] = { &hcan1, &hcan1, &hcan2, &hcan2 };
+    static CAN_HandleTypeDef * const drive_bus[SWERVE_COUNT] = { &hcan1, &hcan1, &hcan2, &hcan2 };
 
     static GPIO_TypeDef * const key_port[SWERVE_COUNT] = { GPIOC, GPIOC, GPIOB, GPIOB };
     static const uint16_t        key_pin [SWERVE_COUNT] = { GPIO_PIN_4, GPIO_PIN_5, GPIO_PIN_0, GPIO_PIN_1 };
 
-    static const float dir_drive_tab[SWERVE_COUNT] = {  -1.0f, -1.0f, -1.0f,  1.0f };
+    static const float dir_drive_tab[SWERVE_COUNT] = {  -1.0f, -1.0f, -1.0f,  -1.0f };
     static const float dir_steer_tab[SWERVE_COUNT] = { -1.0f, -1.0f, -1.0f, -1.0f };
-    static const float zero_bias_tab[SWERVE_COUNT] = {  0.0f,  90.0f,  0.0f,  -90.0f };
+    static const float zero_bias_tab[SWERVE_COUNT] = {  -45.0f,  45.0f,  -45.0f,  45.0f };
 
     if (mods == NULL)
     {
@@ -49,7 +47,7 @@ void Swerve_Config(SwerveModule_t *mods)
 
         m->x  = pos_x[i];
         m->y  = pos_y[i];
-        m->steer_gear     = 108.0f;
+        m->steer_gear     = 144.0f;
         m->zero_deg       = 0.0f;
         m->zero_bias_deg  = zero_bias_tab[i];
         m->dir_steer      = dir_steer_tab[i];

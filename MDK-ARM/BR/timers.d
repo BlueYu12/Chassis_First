@@ -1,8 +1,8 @@
 br\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/timers.c
-br\timers.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+br\timers.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
 br\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-br\timers.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-br\timers.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\timers.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
+br\timers.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\timers.o: ../Core/Inc/FreeRTOSConfig.h
 br\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 br\timers.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h

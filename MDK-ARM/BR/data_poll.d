@@ -1,10 +1,10 @@
 br\data_poll.o: ..\Remote_control\data_poll.c
 br\data_poll.o: ..\Remote_control\data_poll.h
-br\data_poll.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-br\data_poll.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-br\data_poll.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+br\data_poll.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
+br\data_poll.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
+br\data_poll.o: D:\ARM\ARMCC\Bin\..\include\string.h
 br\data_poll.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-br\data_poll.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\data_poll.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\data_poll.o: ../Core/Inc/FreeRTOSConfig.h
 br\data_poll.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 br\data_poll.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h

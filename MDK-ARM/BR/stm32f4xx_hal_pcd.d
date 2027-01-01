@@ -6,7 +6,7 @@ br\stm32f4xx_hal_pcd.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Include/core_cm4.h
-br\stm32f4xx_hal_pcd.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\stm32f4xx_hal_pcd.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Include/cmsis_version.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -14,7 +14,7 @@ br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Include/mpu_armv7.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-br\stm32f4xx_hal_pcd.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\stm32f4xx_hal_pcd.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 br\stm32f4xx_hal_pcd.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h

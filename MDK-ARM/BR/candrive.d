@@ -1,12 +1,12 @@
 br\candrive.o: ..\MyLib\CANDrive.c
 br\candrive.o: ..\MyLib\CANDrive.h
 br\candrive.o: ..\MyLib\RMLibHead.h
-br\candrive.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-br\candrive.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+br\candrive.o: D:\ARM\ARMCC\Bin\..\include\string.h
+br\candrive.o: D:\ARM\ARMCC\Bin\..\include\stdlib.h
 br\candrive.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\candrive.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 br\candrive.o: ../Drivers/CMSIS/Include/core_cm4.h
-br\candrive.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\candrive.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\candrive.o: ../Drivers/CMSIS/Include/cmsis_version.h
 br\candrive.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 br\candrive.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -18,7 +18,7 @@ br\candrive.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
 br\candrive.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
 br\candrive.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 br\candrive.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-br\candrive.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+br\candrive.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
 br\candrive.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 br\candrive.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 br\candrive.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h

@@ -1,7 +1,7 @@
 br\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c
 br\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-br\port.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-br\port.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+br\port.o: D:\ARM\ARMCC\Bin\..\include\stddef.h
+br\port.o: D:\ARM\ARMCC\Bin\..\include\stdint.h
 br\port.o: ../Core/Inc/FreeRTOSConfig.h
 br\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 br\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
