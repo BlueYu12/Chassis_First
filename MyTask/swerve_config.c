@@ -65,12 +65,14 @@ void Swerve_Config(SwerveModule_t *mods)
         m->steer.vel_pid.Ki = 0.0f;
         m->steer.vel_pid.Kd = 0.0f;
         m->steer.vel_pid.limit = 5000.0f;
-        m->steer.vel_pid.output_limit = 10000.0f;
+        m->steer.vel_pid.output_limit = SWERVE_STEER_CUR_LIMIT;
 
-        m->drive_pid.Kp = 0.05f;
-        m->drive_pid.Ki = 0.1f;
-        m->drive_pid.Kd = 0.0f;
+        m->drive_pid.Kp = DRIVE_PID_KP;
+        m->drive_pid.Ki = DRIVE_PID_KI;
+        m->drive_pid.Kd = DRIVE_PID_KD;
         m->drive_pid.limit = 2000.0f;
         m->drive_pid.output_limit = SWERVE_VESC_CUR_LIMIT;
+        m->drive_ff = DRIVE_FF_A_PER_RPM;
+        m->drive_db = DRIVE_PID_DB_RPM;
     }
 }

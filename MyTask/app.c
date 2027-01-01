@@ -93,6 +93,66 @@ static void Chassis_ZeroDriveIntegrals(void)
     }
 }
 
+static void Chassis_SetSteerLimits(float out_lim)
+{
+    for (uint8_t i = 0u; i < SWERVE_COUNT; i++)
+    {
+        swerve[i].steer.vel_pid.output_limit = out_lim;
+    }
+}
+
+static void Chassis_SendZeroAll(int16_t *cur, uint8_t phase)
+{
+    uint8_t i;
+
+    for (i = 0u; i < ((SWERVE_COUNT + 3u) / 4u) * 4u; i++)
+    {
+        cur[i] = 0;
+    }
+    MotorSend(&hcan1, 0x200, cur);
+    MotorSend(&hcan2, 0x200, cur);
+    if (SWERVE_COUNT > 4u)
+    {
+        MotorSend(&hcan1, 0x1FF, &cur[4]);
+        MotorSend(&hcan2, 0x1FF, &cur[4]);
+    }
+
+    if (phase == 0u)
+    {
+        for (i = 0u; i < (uint8_t)((SWERVE_COUNT + 1u) / 2u); i++)
+        {
+            if (swerve[i].drive.hcan != NULL && swerve[i].drive.motor_id != 0u)
+            {
+                (void)VESC_SetCurrent(&swerve[i].drive, 0.0f);
+            }
+        }
+    }
+    else
+    {
+        for (i = (uint8_t)((SWERVE_COUNT + 1u) / 2u); i < SWERVE_COUNT; i++)
+        {
+            if (swerve[i].drive.hcan != NULL && swerve[i].drive.motor_id != 0u)
+            {
+                (void)VESC_SetCurrent(&swerve[i].drive, 0.0f);
+            }
+        }
+    }
+}
+
+static void Chassis_EnsureCanStarted(void)
+{
+    if (hcan1.State != HAL_CAN_STATE_LISTENING)
+    {
+        (void)HAL_CAN_Start(&hcan1);
+        (void)HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO0_MSG_PENDING);
+    }
+    if (hcan2.State != HAL_CAN_STATE_LISTENING)
+    {
+        (void)HAL_CAN_Start(&hcan2);
+        (void)HAL_CAN_ActivateNotification(&hcan2, CAN_IT_RX_FIFO1_MSG_PENDING);
+    }
+}
+
 static void Chassis_GetCmd(float *vx, float *vy, float *wz)
 {
     HostVelocitySnapshot_t host;
@@ -131,40 +191,7 @@ static void Chassis_GetCmd(float *vx, float *vy, float *wz)
 
 void Chassis_HostStopFromISR(uint8_t unsafe)
 {
-    uint8_t i;
-
-    if (chassis_src_host == 0u) { unsafe = 0u; }
-
-    if (unsafe == 0u)
-    {
-        s_host_unsafe       = 0u;
-        s_host_stop_pending = 0u;
-        return;
-    }
-
-    if (s_host_unsafe == 0u)
-    {
-        s_host_unsafe       = 1u;
-        s_host_stop_pending = (uint8_t)((1u << SWERVE_COUNT) - 1u);
-    }
-
-    for (i = 0u; i < SWERVE_COUNT; i++)
-    {
-        uint8_t bit   = (uint8_t)(1u << i);
-        VESC_t *drive = &swerve[i].drive;
-
-        if ((s_host_stop_pending & bit) == 0u) { continue; }
-        if ((s_drive_configured == 0u) || (drive->hcan == NULL) ||
-            (drive->motor_id == 0u) ||
-            (drive->hcan->State != HAL_CAN_STATE_LISTENING))
-        {
-            continue;
-        }
-        if (VESC_SetCurrent(drive, 0.0f) == HAL_OK)
-        {
-            s_host_stop_pending &= (uint8_t)~bit;
-        }
-    }
+    (void)unsafe;
 }
 
 RobStride_t  left;
@@ -199,6 +226,7 @@ void Chassis_Task(void *pvParameters)
     s_drive_configured = 0u;
     Swerve_Config(swerve);
     s_drive_configured = 1u;
+    Chassis_EnsureCanStarted();
 
     chassis_stage = 1;
     t0 = xTaskGetTickCount();
@@ -209,10 +237,12 @@ void Chassis_Task(void *pvParameters)
 
     chassis_stage   = 2;
     reset_done_mask = 0u;
+    Chassis_SetSteerLimits(SWERVE_RESET_CUR_LIMIT);
     t0              = xTaskGetTickCount();
     last_wake       = t0;
     while (!Swerve_ResetStep(swerve, cur))
     {
+        reset_loop_cnt++;
         Chassis_KeyMirror();
         for (i = 0u; i < SWERVE_COUNT; i++)
         {
@@ -244,6 +274,28 @@ void Chassis_Task(void *pvParameters)
     }
     reset_ok = (reset_done_mask == (uint8_t)((1u << SWERVE_COUNT) - 1u)) ? 1u : 0u;
 
+    if (reset_ok == 0u)
+    {
+        /* 复位失败硬锁死：禁止进入运行态，持续零输出并上报 start=0 */
+        chassis_stage = 4;
+        Chassis_SetSteerLimits(0.0f);
+        Chassis_ZeroDriveIntegrals();
+        UsbUpper_SetStartState(0u);
+        last_wake = xTaskGetTickCount();
+        for (;;)
+        {
+            chassis_loop_cnt++;
+            Chassis_KeyMirror();
+            chassis_stack_free = uxTaskGetStackHighWaterMark(NULL);
+            UsbUpper_SetStartState(0u);
+            UsbUpper_SetMeasuredVel(0.0f, 0.0f, 0.0f);
+            Chassis_SendZeroAll(cur, tx_phase);
+            tx_phase ^= 1u;
+            vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(CHASSIS_TASK_PERIOD_MS));
+        }
+    }
+
+    Chassis_SetSteerLimits(SWERVE_STEER_CUR_LIMIT);
     chassis_stage = 3;
     Swerve_OdomReset();
     g_chas_odom_x   = 0.0f;
@@ -313,10 +365,17 @@ uint32_t ID = 0;
 static void Can_RxDispatch(CAN_HandleTypeDef *hcan, uint32_t id, uint8_t *data)
 {
     uint8_t i;
+    if (hcan == NULL) { return; }
     for (i = 0u; i < SWERVE_COUNT; i++)
     {
-        Motor2006Recv(&swerve[i].steer, hcan, id, data);
-        VESC_ReceiveHandler(&swerve[i].drive, hcan, id, data);
+        if (swerve[i].steer.hcan != NULL)
+        {
+            Motor2006Recv(&swerve[i].steer, hcan, id, data);
+        }
+        if (swerve[i].drive.hcan != NULL)
+        {
+            VESC_ReceiveHandler(&swerve[i].drive, hcan, id, data);
+        }
     }
 }
 
