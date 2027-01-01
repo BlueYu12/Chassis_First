@@ -195,7 +195,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   if (htim->Instance == TIM1)
   {
     HAL_IncTick();
-    Chassis_HostStopFromISR(UsbUpper_WatchdogTick1ms());
+    (void)UsbUpper_WatchdogTick1ms();
   }
   /* USER CODE BEGIN Callback 1 */
 

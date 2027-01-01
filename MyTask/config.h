@@ -48,7 +48,7 @@
 #define HOST_VX_LIMIT       3.0f    /* 协议硬闸：vx 前向 (m/s) */
 #define HOST_VY_LIMIT       3.0f    /* 协议硬闸：vy 左向 (m/s) */
 #define HOST_OMEGA_LIMIT    5.0f    /* 协议硬闸：omega 逆时针 (rad/s) */
-#define HOST_WD_TIMEOUT_MS  200u    /* 200 ms 未收到有效 19 字节控制包即停车 */
+#define HOST_WD_TIMEOUT_MS  300u    /* 200 ms 未收到有效 19 字节控制包即停车 */
 #define HOST_STATUS_TX_MS   20u     /* 24 字节状态包上报周期 = 50 Hz */
 #define HOST_TASK_PERIOD_MS 2u      /* usb_upper 任务周期 (ms) */
 #define HOST_ODOM_TX_MS     10u

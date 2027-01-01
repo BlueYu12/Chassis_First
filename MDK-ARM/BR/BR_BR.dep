@@ -1,7 +1,7 @@
 Dependencies for Project 'BR', Target 'BR': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
 F (startup_stm32f407xx.s)(0x6AEEA516)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 534" --pd "_RTE_ SETA 1" --pd "STM32F407xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32f407xx.lst --xref -o br\startup_stm32f407xx.o --depend br\startup_stm32f407xx.d)
-F (../Core/Src/main.c)(0x6B34E6E6)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\main.o --omf_browse br\main.crf --depend br\main.d)
+F (../Core/Src/main.c)(0x6B3750B6)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\main.o --omf_browse br\main.crf --depend br\main.d)
 I (../Core/Inc/main.h)(0x6AD02124)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6928309E)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x6AD02124)
@@ -60,7 +60,7 @@ I (D:\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (../Core/Inc/gpio.h)(0x6AD02120)
 I (..\MyTask\app.h)(0x6B370713)
 I (..\MyTask\Task_Init.h)(0x6B278FDC)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x69283068)
 I (..\MyLib\CANDrive.h)(0x6A313248)
 I (..\MyLib\RMLibHead.h)(0x6A313248)
@@ -164,7 +164,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h)(0x6928309E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h)(0x69283068)
 I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h)(0x69283068)
 I (..\MyTask\Task_Init.h)(0x6B278FDC)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (D:\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x69283068)
 I (..\MyLib\CANDrive.h)(0x6A313248)
@@ -185,7 +185,7 @@ I (D:\ARM\ARMCC\include\stdbool.h)(0x5E8E3CC2)
 I (..\Remote_control\comm_stm32_hal_middle.h)(0x6A349870)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x69283068)
 I (..\MyLib\VESC.h)(0x6B14C0D2)
-F (../Core/Src/can.c)(0x6B34E77C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\can.o --omf_browse br\can.crf --depend br\can.d)
+F (../Core/Src/can.c)(0x6B375008)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\can.o --omf_browse br\can.crf --depend br\can.d)
 I (../Core/Inc/can.h)(0x6AD02122)
 I (../Core/Inc/main.h)(0x6AD02124)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6928309E)
@@ -1957,7 +1957,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6928309E)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h)(0x6928309E)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h)(0x6928309E)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h)(0x6928309E)
-F (..\MyLib\swerve.c)(0x6B324118)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\swerve.o --omf_browse br\swerve.crf --depend br\swerve.d)
+F (..\MyLib\swerve.c)(0x6B37517B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\swerve.o --omf_browse br\swerve.crf --depend br\swerve.d)
 I (..\MyTask\swerve_config.h)(0x6B34E1A0)
 I (..\MyLib\swerve.h)(0x6B324118)
 I (..\MyLib\motor.h)(0x6A313248)
@@ -2005,7 +2005,7 @@ I (..\MyLib\motorEx.h)(0x6B14C0D4)
 I (..\MyLib\pid_old.h)(0x6B14CEF6)
 I (..\MyLib\VESC.h)(0x6B14C0D2)
 I (D:\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69283068)
 I (../Core/Inc/FreeRTOSConfig.h)(0x6B002DF2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69283068)
@@ -2057,7 +2057,7 @@ F (..\MyLib\usb_trans.h)(0x6ADC6F54)()
 F (..\MyTask\usb_upper.c)(0x6B371CC2)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\usb_upper.o --omf_browse br\usb_upper.crf --depend br\usb_upper.d)
 I (..\MyTask\usb_upper.h)(0x6B3706E2)
 I (D:\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (..\MyLib\usb_trans.h)(0x6ADC6F54)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6928309E)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x6AD02124)
@@ -2138,11 +2138,11 @@ F (..\MyTask\laser.c)(0x6B06CC72)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=i
 I (..\MyTask\laser.h)(0x6B06CC70)
 I (D:\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 F (..\MyTask\laser.h)(0x6B06CC70)()
-F (..\MyTask\config.h)(0x6B2790D6)()
+F (..\MyTask\config.h)(0x6B37527C)()
 F (..\MyTask\app.c)(0x6B371CD3)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\app.o --omf_browse br\app.crf --depend br\app.d)
 I (..\MyTask\app.h)(0x6B370713)
 I (..\MyTask\Task_Init.h)(0x6B278FDC)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69283068)
 I (D:\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (D:\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
@@ -2213,7 +2213,7 @@ I (..\MyTask\usb_upper.h)(0x6B3706E2)
 F (..\MyTask\app.h)(0x6B370713)()
 F (..\MyTask\Task_Init.c)(0x6B279822)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\task_init.o --omf_browse br\task_init.crf --depend br\task_init.d)
 I (..\MyTask\Task_Init.h)(0x6B278FDC)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69283068)
 I (D:\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
 I (D:\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
@@ -2323,7 +2323,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h)(0x6928309E)
 I (..\MyLib\JY61.h)(0x6AE34BC8)
 I (..\MyTask\app.h)(0x6B370713)
 I (..\MyTask\Task_Init.h)(0x6B278FDC)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x69283068)
 I (../Core/Inc/FreeRTOSConfig.h)(0x6B002DF2)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x69283068)
@@ -2403,7 +2403,7 @@ I (..\MyLib\motorEx.h)(0x6B14C0D4)
 I (..\MyLib\pid_old.h)(0x6B14CEF6)
 I (..\MyLib\VESC.h)(0x6B14C0D2)
 I (D:\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
-I (..\MyTask\config.h)(0x6B2790D6)
+I (..\MyTask\config.h)(0x6B37527C)
 F (..\MyTask\swerve_config.h)(0x6B34E1A0)()
 F (..\Remote_control\comm.c)(0x6A349870)(--c99 -c --cpu Cortex-M4.fp.sp -g -O2 --apcs=interwork --split_sections -I ../Core/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ..\MyTask -I ..\MyLib -I ..\Remote_control-I.\RTE\_BR-IC:\Users\zhang\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include-D__UVISION_VERSION="534" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx-o br\comm.o --omf_browse br\comm.crf --depend br\comm.d)
 I (..\Remote_control\comm.h)(0x6AD04058)

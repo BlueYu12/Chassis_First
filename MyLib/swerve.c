@@ -10,6 +10,10 @@
 #include "task.h"
 #include <string.h>
 
+#ifndef SWERVE_STEER_FAULT_DEG
+#define SWERVE_STEER_FAULT_DEG  135.0f
+#endif
+
 volatile float g_chas_in_vx;
 volatile float g_chas_in_vy;
 volatile float g_chas_in_wz;
@@ -137,6 +141,10 @@ void Swerve_ModuleInit(SwerveModule_t *mods, uint8_t count)
 
 float Swerve_SteerLoop(SwerveModule_t *m)
 {
+    float cur_rotor_deg;
+    float target_rotor_deg;
+    float cur;
+
     if (m == NULL)
     {
         return 0.0f;
@@ -148,9 +156,8 @@ float Swerve_SteerLoop(SwerveModule_t *m)
         return 0.0f;
     }
 
-    float err_deg;
-
-    m->angle_deg = m->steer.motor.Angle_DEG * m->dir_steer / m->steer_gear - m->zero_deg;
+    cur_rotor_deg = m->steer.motor.Angle_DEG;
+    m->angle_deg  = cur_rotor_deg * m->dir_steer / m->steer_gear - m->zero_deg;
 
     if ((m->reset_flag & SWERVE_RESET_DONE) != 0u)
     {
@@ -164,22 +171,33 @@ float Swerve_SteerLoop(SwerveModule_t *m)
         }
     }
 
-    err_deg = m->target_angle_deg - m->angle_deg;
-    while (err_deg >  180.0f) { err_deg -= 360.0f; }
-    while (err_deg < -180.0f) { err_deg += 360.0f; }
+    /* 无滑环：直接线性映射到转子角，不做 ±180° 环绕 */
+    target_rotor_deg = (m->target_angle_deg + m->zero_deg) * m->steer_gear / m->dir_steer;
 
-    float target_rotor_deg = m->steer.motor.Angle_DEG
-                           + err_deg * m->steer_gear / m->dir_steer;
-
-    PID_ControlDt(m->steer.motor.Angle_DEG, target_rotor_deg, &m->steer.pos_pid, CHASSIS_PID_DT_S);
+    PID_ControlDt(cur_rotor_deg, target_rotor_deg, &m->steer.pos_pid, CHASSIS_PID_DT_S);
     PID_ControlDt((float)m->steer.motor.Speed, m->steer.pos_pid.pid_out, &m->steer.vel_pid, CHASSIS_PID_DT_S);
 
-    float cur = m->steer.vel_pid.pid_out;
-    m->steer_current = cur;
+    cur = m->steer.vel_pid.pid_out;
 
+    if ((m->reset_flag & SWERVE_RESET_DONE) != 0u)
+    {
+        if ((m->angle_deg > SWERVE_STEER_LIMIT_DEG) && ((cur * m->dir_steer) > 0.0f))
+        {
+            cur = 0.0f;
+        }
+        if ((m->angle_deg < -SWERVE_STEER_LIMIT_DEG) && ((cur * m->dir_steer) < 0.0f))
+        {
+            cur = 0.0f;
+        }
+        if (fabsf(m->angle_deg) > SWERVE_STEER_FAULT_DEG)
+        {
+            cur = 0.0f;
+        }
+    }
+
+    m->steer_current = cur;
     return cur;
 }
-
 uint8_t Swerve_KeyLevel(const SwerveModule_t *m)
 {
     if ((m == NULL) || (m->key_port == NULL))
@@ -293,23 +311,20 @@ void Swerve_SetZero(SwerveModule_t *m)
 
 uint8_t Swerve_IsAligned(const SwerveModule_t *m)
 {
-    float err;
-
     if (m == NULL)
     {
         return 0u;
     }
-
-    err = m->target_angle_deg - m->angle_deg;
-    while (err >  180.0f) { err -= 360.0f; }
-    while (err < -180.0f) { err += 360.0f; }
-
-    return (fabsf(err) < m->steer_deadband) ? 1u : 0u;
+    return (fabsf(m->target_angle_deg - m->angle_deg) < m->steer_deadband) ? 1u : 0u;
 }
-
 
 float Swerve_ModuleControl(SwerveModule_t *m, float vx, float vy, float wz)
 {
+    float vix;
+    float viy;
+    float speed;
+    float err;
+
     if (m == NULL)
     {
         return 0.0f;
@@ -322,91 +337,93 @@ float Swerve_ModuleControl(SwerveModule_t *m, float vx, float vy, float wz)
         return 0.0f;
     }
 
-    float vix = vx - wz * m->y;
-    float viy = vy + wz * m->x;
-
-    float speed      = sqrtf(vix * vix + viy * viy);        /* 轮速大小 m/s */
+    vix   = vx - wz * m->y;
+    viy   = vy + wz * m->x;
+    speed = sqrtf(vix * vix + viy * viy);
 
     m->angle_deg = m->steer.motor.Angle_DEG * m->dir_steer / m->steer_gear - m->zero_deg;
 
     if (speed > 0.01f)
     {
-        float base_deg = atan2f(viy, vix) * 57.2957795f;  /* 目标朝向 deg */
-        float cand_deg;
-        float alt_deg;
-        float err;
-        float err_alt;
+        float   base_deg = atan2f(viy, vix) * 57.2957795f;
+        float   cands[2];
+        float   signs[2];
+        uint8_t n_cand = 0u;
+        uint8_t best   = 0u;
 
-        cand_deg = base_deg;
-        if (cand_deg > SWERVE_STEER_LIMIT_DEG)
+        if (fabsf(base_deg) <= SWERVE_STEER_LIMIT_DEG)
         {
-            cand_deg -= 180.0f;
-            speed = -speed;
+            cands[n_cand] = base_deg;
+            signs[n_cand] = 1.0f;
+            n_cand++;
         }
-        else if (cand_deg < -SWERVE_STEER_LIMIT_DEG)
+        if (((base_deg - 180.0f) >= -SWERVE_STEER_LIMIT_DEG) &&
+            ((base_deg - 180.0f) <=  SWERVE_STEER_LIMIT_DEG))
         {
-            cand_deg += 180.0f;
-            speed = -speed;
+            cands[n_cand] = base_deg - 180.0f;
+            signs[n_cand] = -1.0f;
+            n_cand++;
         }
-
-        alt_deg = cand_deg + 180.0f;
-        while (alt_deg >  180.0f) { alt_deg -= 360.0f; }
-        while (alt_deg < -180.0f) { alt_deg += 360.0f; }
-
-        err     = cand_deg - m->angle_deg;
-        err_alt = alt_deg  - m->angle_deg;
-        while (err     >  180.0f) { err     -= 360.0f; }
-        while (err     < -180.0f) { err     += 360.0f; }
-        while (err_alt >  180.0f) { err_alt -= 360.0f; }
-        while (err_alt < -180.0f) { err_alt += 360.0f; }
-
-        if ((fabsf(alt_deg) <= SWERVE_STEER_LIMIT_DEG) &&
-            ((fabsf(err_alt) + 10.0f) < fabsf(err)))
+        else if (((base_deg + 180.0f) >= -SWERVE_STEER_LIMIT_DEG) &&
+                 ((base_deg + 180.0f) <=  SWERVE_STEER_LIMIT_DEG))
         {
-            m->target_angle_deg = alt_deg;
-            err   = err_alt;
-            speed = -speed;
-        }
-        else
-        {
-            m->target_angle_deg = cand_deg;
+            cands[n_cand] = base_deg + 180.0f;
+            signs[n_cand] = -1.0f;
+            n_cand++;
         }
 
-        /* 余弦补偿：轮子还没对准时按 cos^3 衰减轮速。
-           偏 0° 全速、偏 45° 剩 35%、偏 90° 归零 —— 天然实现"先转完向再行走"，
-           横向分力 ∝ sin(θ)·cos^3(θ)，比硬切断驱动平滑，不会边转边偏。 */
+        if (n_cand == 2u)
         {
-            float a  = (err > 0.0f) ? err : -err;
-            float cs;
+            float ref_deg = (fabsf(m->target_angle_deg - m->angle_deg) > 30.0f)
+                          ? m->target_angle_deg
+                          : m->angle_deg;
+            float d0 = fabsf(cands[0] - ref_deg);
+            float d1 = fabsf(cands[1] - ref_deg);
+            if (fabsf(cands[0] - m->target_angle_deg) < fabsf(cands[1] - m->target_angle_deg))
+            {
+                d0 -= 10.0f;
+            }
+            else
+            {
+                d1 -= 10.0f;
+            }
+            best = (d1 < d0) ? 1u : 0u;
+        }
+        else if (n_cand == 0u)
+        {
+            cands[0] = (base_deg >= 0.0f) ? SWERVE_STEER_LIMIT_DEG : -SWERVE_STEER_LIMIT_DEG;
+            signs[0] = 1.0f;
+            best     = 0u;
+        }
 
-            if (a > 90.0f) { a = 90.0f; }
-            cs = cosf(a * 0.017453293f);
+        m->target_angle_deg = cands[best];
+        speed *= signs[best];
+
+        err = fabsf(m->target_angle_deg - m->angle_deg);
+        if (err > 90.0f) { err = 90.0f; }
+        {
+            float cs = cosf(err * 0.017453293f);
             if (cs < 0.0f) { cs = 0.0f; }
             speed *= cs * cs * cs;
         }
     }
     else
     {
-        /* 零速度：保持上一周期的目标角。
-           不能拿 atan2f(0,0)=0 当目标，否则被翻转支放到 ±180° 的轮子
-           会被 180° 硬掰回正前方（而且此时翻转支被 speed>0.01 关掉了）。 */
         speed = 0.0f;
     }
 
     m->target_erpm = speed * m->erpm_per_mps * m->dir_drive;
+    m->wheel_rpm   = (float)m->drive.epm / (float)VESC_POLE_PAIRS;
+    m->wheel_mps   = m->wheel_rpm * (PI * DRIVE_WHEEL_DIA / 60.0f) * m->dir_drive;
+    m->target_rpm  = speed * (60.0f / (PI * DRIVE_WHEEL_DIA)) * m->dir_drive;
 
-    m->wheel_rpm  = (float)m->drive.epm / (float)VESC_POLE_PAIRS;
-    m->wheel_mps  = m->wheel_rpm * (PI * DRIVE_WHEEL_DIA / 60.0f) * m->dir_drive;
-    m->target_rpm = speed * (60.0f / (PI * DRIVE_WHEEL_DIA)) * m->dir_drive;
-
-    float cur = Swerve_SteerLoop(m);
-
-    m->drive_current = PID_ControlDrive(m->wheel_rpm, m->target_rpm, &m->drive_pid,
-                                        DRIVE_PID_DT_S, m->drive_ff, m->drive_db);
-
-    return cur;
+    {
+        float cur = Swerve_SteerLoop(m);
+        m->drive_current = PID_ControlDrive(m->wheel_rpm, m->target_rpm, &m->drive_pid,
+                                            DRIVE_PID_DT_S, m->drive_ff, m->drive_db);
+        return cur;
+    }
 }
-
 uint8_t Swerve_AllReady(const SwerveModule_t *mods)
 {
     uint8_t i;
